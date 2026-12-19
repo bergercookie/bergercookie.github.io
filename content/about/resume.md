@@ -1,6 +1,8 @@
 ---
 layout: page
 title: Curriculum Vitae
+aliases:
+  - /about/resume-view/
 showtoc: false
 draft: false
 comments: false

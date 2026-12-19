@@ -4,7 +4,7 @@ title: About Me
 showtoc: false
 ---
 
-[Curriculum Vitae](resume-view)
+[Curriculum Vitae](resume)
 
 I am a Robotics/SLAM engineer, enthusiastic about new technologies, computers
 and programming. I love coding, travelling, bouldering and lately discovering
