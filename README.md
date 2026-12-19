@@ -24,7 +24,8 @@ devbox shell       # or prefix each command with `devbox run`
 | `devbox run serve` | Live preview at <http://localhost:1313>, drafts included |
 | `devbox run lint` | Lint the Markdown (`.rumdl.toml`) |
 | `devbox run fmt` | Auto-fix lint issues |
-| `devbox run links` | Build, then check internal and external links |
+| `devbox run links` | Build, then check internal links and anchors (offline) |
+| `devbox run links-external` | Check external links in the content |
 | `devbox run build` | Production build into `public/` |
 | `devbox run check` | Run every pre-commit hook, as CI does |
 

@@ -1,0 +1,101 @@
+# Check that the local toolchain (devbox.json) installs and that each
+# `devbox run` script works the way the README describes. Runs when the
+# toolchain or its configs change, and monthly to catch upstream breakage.
+name: devbox
+
+on:
+  push:
+    branches:
+      - src
+    paths: &paths
+      - devbox.json
+      - devbox.lock
+      - .pre-commit-config.yaml
+      - .rumdl.toml
+      - lychee.toml
+      - .lycheeignore
+      - archetypes/**
+      - .github/workflows/devbox.yaml
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 1 * *" # 1st of the month, 06:00 UTC
+
+permissions:
+  contents: read
+
+concurrency:
+  group: devbox-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  devbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # No submodules here: `devbox run setup` has to fetch the theme
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install devbox and the packages
+        uses: jetify-com/devbox-install-action@v0.16.0
+        with:
+          enable-cache: true
+
+      - name: setup
+        run: |
+          devbox run setup
+          test -f themes/PaperMod/theme.toml
+          test -x .git/hooks/pre-commit
+
+      - name: new
+        run: |
+          devbox run new ci-smoke-test
+          post=content/post/ci-smoke-test.md
+          grep -qx 'title: "Ci Smoke Test"' "$post"
+          grep -qx 'draft: true' "$post"
+          printf '\nSmoke-test body.\n' >> "$post"
+
+      - name: lint
+        run: devbox run lint
+
+      - name: fmt (leaves committed content unchanged)
+        run: |
+          devbox run fmt
+          git diff --exit-code
+
+      - name: serve (shows drafts)
+        run: |
+          devbox run serve > serve.log 2>&1 &
+          server=$!
+          url=http://localhost:1313/post/ci-smoke-test/
+          for _ in $(seq 60); do
+            curl -sf "$url" -o page.html && break
+            sleep 1
+          done
+          kill "$server" || true
+          cat serve.log
+          grep -q 'Smoke-test body' page.html
+
+      - name: Remove the smoke-test post
+        run: rm content/post/ci-smoke-test.md
+
+      - name: build
+        run: |
+          devbox run build
+          test -f public/index.html
+          test -f public/about/resume/index.html
+
+      - name: links
+        run: devbox run links
+
+      # External links are checked by the pre-commit workflow; skip them here
+      - name: check
+        env:
+          SKIP: lychee
+        run: devbox run check
