@@ -60,6 +60,8 @@ flagship:
         url: https://github.com/MRPT/mrpt/tree/HEAD/doc/graphslam-engine-guide
       - name: GSoC 2016 project
         url: https://summerofcode.withgoogle.com/archive/2016/projects/6025600208732160/
+      - name: Demo video
+        url: https://www.youtube.com/watch?v=Pv0yvlzrcXk
 
   - name: Self-hosted platform
     years: 2024 –
@@ -72,8 +74,12 @@ flagship:
     links:
       - name: Session 1 slides
         url: https://github.com/bergercookie/presentation-selfhosted-greeklug/blob/master/session0.pdf
+      - name: Session 1 video
+        url: https://www.youtube.com/watch?v=lqgbHN5pZSo
       - name: Session 2 slides
         url: https://github.com/bergercookie/presentation-selfhosted-greeklug/blob/master/session1.pdf
+      - name: Session 2 video
+        url: https://www.youtube.com/watch?v=4VcbUbT2m-4
 
 clusters:
   - name: Robotics & SLAM
@@ -87,13 +93,16 @@ clusters:
           - Found each robot's pose relative to the others by aligning their occupancy-grid maps.
           - Ad-hoc networking between the robots, so that each sends its raw measurements to the others and they integrate them into their own maps.
         tags: [Robotics, C++, Python]
+        links:
+          - name: Demo video
+            url: https://www.youtube.com/watch?v=4RKS2jrvsYE
       - name: mrpt_graphslam_2d
         url: https://github.com/mrpt-ros-pkg/mrpt_slam/tree/HEAD/mrpt_graphslam_2d
         description: "ROS package built on `graphslam-engine`: single and multi-robot graph SLAM from odometry and laser-scan topics. Includes a real-time experiment on a KUKA youBot, with ground truth from ceiling cameras tracking ArUco markers."
         tags: [Robotics, C++]
       - name: cv-detectors-rs
         repo: bergercookie/cv-detectors-rs
-        description: Computer-vision feature detectors written from scratch in Rust, including a FAST detector.
+        description: An implementation of the FAST feature detector in Rust.
         tags: [Robotics, Rust]
 
   - name: Smaller tools
@@ -125,8 +134,8 @@ clusters:
         description: An ESP8266 button panel that logs a baby's routine to Baby Buddy.
         tags: [C++]
 
-  - name: LLM-based projects
-    intro: Self-hosted apps I build with AI coding agents. tefteri and dinatos also let an AI assistant use them, through MCP.
+  - name: Built with AI agents
+    intro: Self-hosted apps where AI coding agents wrote most of the code, with me directing the work. tefteri and dinatos also let an AI assistant use them, through MCP.
     items:
       - name: tefteri
         repo: bergercookie/tefteri
