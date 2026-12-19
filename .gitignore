@@ -35,3 +35,6 @@ tags
 [._]*.un~
 
 .vimwiki_tags
+
+# lychee link-checker cache
+.lycheecache

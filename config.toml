@@ -1,16 +1,22 @@
 baseURL = "https://bergercookie.dev"
-languageCode = "en-us"
+locale = "en-us"
 title = "Bergercookie's Thoughtstream"
 theme = "PaperMod"
 enableEmoji = "true"
 
 # Options for PaperMod vvvvv
-paginate = 5
 enableRobotsTXT = true
 buildDrafts = false
 buildFuture = false
 buildExpired = false
 # googleAnalytics = "UA-123-45"
+
+[pagination]
+pagerSize = 5
+
+# Keep processed images in Hugo's cache dir, which CI caches between runs
+[caches.images]
+dir = ":cacheDir/images"
 
 [outputs]
 home = ["HTML", "RSS", "JSON"]
@@ -177,5 +183,3 @@ identifier = "search"
 name = "🔍"
 url = "/search/"
 weight = 100
-
-

@@ -141,7 +141,7 @@ echo -e "c\nb\nB\na" | LC_COLLATE=C.UTF-8 sort
 
 {{< highlight bash >}}
 ls | ts "%.S" # subsecond accuracy
-{% endhighlight bash%}
+{{< /highlight >}}
 
 `vidir`: edit a directory in your text editor
 `vipe`: insert a text editor into a pipe

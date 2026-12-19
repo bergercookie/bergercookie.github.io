@@ -1,0 +1,55 @@
+# Run the pre-commit hooks (.pre-commit-config.yaml) on the whole repo.
+# The weekly run catches external links that broke without any commit.
+name: pre-commit
+
+on:
+  push:
+    branches:
+      - src
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pre-commit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pre-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+
+      - name: Install pre-commit
+        run: python -m pip install pre-commit
+
+      - name: Cache pre-commit environments
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ runner.os }}-${{ hashFiles('.pre-commit-config.yaml') }}
+
+      # lychee's own cache keeps results for a day (lychee.toml), so repeat
+      # runs don't hit every site again
+      - name: Cache link-check results
+        uses: actions/cache@v6
+        with:
+          path: .lycheecache
+          key: lychee-${{ github.run_id }}
+          restore-keys: lychee-
+
+      - name: Run pre-commit
+        env:
+          # Avoids GitHub rate limits when lychee checks github.com links
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pre-commit run --all-files --show-diff-on-failure --color=always

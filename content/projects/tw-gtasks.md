@@ -6,7 +6,7 @@
 > synchronization of [`syncall`](https://github.com/bergercookie/syncall). To
 > get the most updated version of this document, head over to the [version in
 > the
-> repository](https://github.com/bergercookie/syncall/blob/master/readme-tw-gtasks.md)
+> repository](https://github.com/bergercookie/syncall/blob/master/docs/readme-tw-gtasks.md)
 
 See also the [privacy policy for this app](https://bergercookie.dev/tw-gtasks-sync-privacy-policy)
 

@@ -1,0 +1,26 @@
+# lychee link checker settings, used by the pre-commit hook and CI.
+# Ignored URLs live in .lycheeignore.
+
+# Only web links. Relative links in the markdown are Hugo URLs, not file
+# paths; the deploy workflow checks those offline against the built site.
+scheme = ["https", "http"]
+
+# Root-relative links (/images/...) resolve against static/; links to Hugo
+# pages (/post/...) are ignored here and checked by CI instead.
+root_dir = "static"
+
+cache = true
+max_cache_age = "1d"
+max_concurrency = 16
+max_retries = 2
+timeout = 20
+
+# Sites that block or rate-limit bots, or answer 403/429 to them
+accept = ["200..=299", "403", "429"]
+exclude = [
+  '^https?://(www\.)?linkedin\.com',
+  '^https?://(www\.)?twitter\.com',
+  '^https?://(www\.)?x\.com',
+  '^https?://localhost',
+  '^https?://127\.0\.0\.1',
+]

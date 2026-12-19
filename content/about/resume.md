@@ -18,5 +18,5 @@ hideHeader: true
 hideSummary: true
 ---
 
-{{< attachments >}}
+{{< attachments />}}
 {{< resume >}}

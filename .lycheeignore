@@ -1,0 +1,19 @@
+# Links lychee should skip (one regex per line). Read by pre-commit and CI.
+
+# Separate GitHub Pages site (bergercookie/photography), not in this repo
+^https://bergercookie\.dev/photography/?$
+^file://.*/photography/?$
+
+# Known broken links copied from the syncall READMEs; fix, then delete these
+/projects/misc/gcal-json-btn\.png$
+/projects/misc/demo\.gif$
+/projects/tw-gtasks/misc/gcal-json-btn\.png$
+/projects/tw-gtasks/tw-gtasks-integration-test$
+
+# Dead links in old posts (removed from awesome-albert-plugins, or a private
+# repo); replace or delete them, then delete these lines
+^https://github\.com/bergercookie/awesome-albert-plugins/blob/master/create_googler_plugins\.py$
+^https://github\.com/bergercookie/awesome-albert-plugins/tree/master/plugins/google_translate$
+^https://github\.com/bergercookie/awesome-albert-plugins/tree/master/cookiecutter$
+^https://raw\.githubusercontent\.com/bergercookie/awesome-albert-plugins/master/plugins/$
+^https://github\.com/bergercookie/vim-dotfiles$
