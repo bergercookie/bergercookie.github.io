@@ -5,7 +5,7 @@ name: pre-commit
 on:
   push:
     branches:
-      - src
+      - master
   pull_request:
   workflow_dispatch:
   schedule:

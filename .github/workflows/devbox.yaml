@@ -6,7 +6,7 @@ name: devbox
 on:
   push:
     branches:
-      - src
+      - master
     paths: &paths
       - devbox.json
       - devbox.lock
