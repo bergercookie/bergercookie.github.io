@@ -1,0 +1,18 @@
+{{- /*
+  Build stamp on every page: the commit this site was built from and when.
+  CI sets params.buildcommit and params.buildcommiturl through the
+  HUGO_PARAMS_BUILDCOMMIT and HUGO_PARAMS_BUILDCOMMITURL environment
+  variables (.github/workflows/hugo.yaml); local builds have neither.
+*/ -}}
+{{- $built := now.UTC }}
+<div class="build-info">
+  Built from
+  {{- with site.Params.buildcommit }}
+  {{- $short := substr . 0 7 }}
+  {{- with site.Params.buildcommiturl }} <a href="{{ . }}" rel="noopener" target="_blank"><code>{{ $short }}</code></a>
+  {{- else }} <code>{{ $short }}</code>
+  {{- end }}
+  {{- else }} a local checkout
+  {{- end }}
+  on <time datetime="{{ $built.Format "2006-01-02T15:04:05Z" }}">{{ $built.Format "2 Jan 2006, 15:04 UTC" }}</time>
+</div>

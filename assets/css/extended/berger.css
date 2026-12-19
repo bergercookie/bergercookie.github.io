@@ -3,3 +3,36 @@
   text-align: center;
   align: center;
 }
+
+/* Build stamp under the footer (layouts/partials/extend_footer.html).
+   PaperMod sizes short pages to fit --footer-height (60px: 18px padding
+   around a 24px line), so grow it by the stamp's line and split the
+   padding between the footer and the stamp. */
+:root {
+    --footer-height: 80px;
+}
+.footer {
+    padding-top: 18px;
+    padding-bottom: 0;
+}
+.build-info {
+    max-width: calc(var(--main-width) + var(--gap) * 2);
+    margin: 0 auto;
+    padding: 0 var(--gap) 18px;
+    line-height: 20px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--secondary);
+}
+.build-info a {
+    color: inherit;
+    text-underline-offset: 0.25rem;
+    text-decoration: underline;
+}
+.build-info a:hover {
+    color: var(--primary);
+}
+.build-info code {
+    padding: 0 4px;
+    font-size: 11px;
+}
