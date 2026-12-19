@@ -1,0 +1,51 @@
+{{- /*
+  The picture or video at the top of a project's popover, from the item's
+  `media` in data/projects.yaml. Exactly one of:
+    image:   a file under assets/, resized and converted to WebP at build time
+    video:   an MP4 under assets/, with `poster` (an image under assets/);
+             plays muted and looped while the popover is open
+    youtube: a video ID; shows the thumbnail and loads the player only when
+             clicked (youtube-nocookie.com), or links to YouTube without JS
+  plus `alt`, which describes what it shows.
+*/ -}}
+{{- $m := . }}
+{{- if not $m.alt }}{{ errorf "data/projects.yaml: media %v has no alt text" $m }}{{ end }}
+{{- with $m.image }}
+  {{- $img := resources.Get . }}
+  {{- if not $img }}{{ errorf "data/projects.yaml: media image %q isn't under assets/" . }}{{ end }}
+  {{- $img = partial "project-media-webp.html" $img }}
+<figure class="project-media">
+  <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $m.alt }}" loading="lazy" decoding="async">
+</figure>
+{{- else with $m.video }}
+  {{- $video := resources.Get . }}
+  {{- if not $video }}{{ errorf "data/projects.yaml: media video %q isn't under assets/" . }}{{ end }}
+  {{- $poster := resources.Get $m.poster }}
+  {{- if not $poster }}{{ errorf "data/projects.yaml: media video %q needs a poster image under assets/" . }}{{ end }}
+  {{- $poster = partial "project-media-webp.html" $poster }}
+<figure class="project-media">
+  <video src="{{ $video.RelPermalink }}" poster="{{ $poster.RelPermalink }}" width="{{ $poster.Width }}" height="{{ $poster.Height }}" muted loop playsinline controls preload="none" aria-label="{{ $m.alt }}"></video>
+</figure>
+{{- else with $m.youtube }}
+  {{- $id := . }}
+  {{- $watch := printf "https://www.youtube.com/watch?v=%s" $id }}
+  {{- /* The thumbnail is fetched once at build time, so visitors don't load anything from YouTube until they click */}}
+  {{- $thumb := "" }}
+  {{- with $m.poster }}{{ $thumb = resources.Get . }}{{ end }}
+  {{- if not $thumb }}
+    {{- with try (resources.GetRemote (printf "https://i.ytimg.com/vi/%s/hqdefault.jpg" $id)) }}
+      {{- with .Err }}{{ warnf "project-media: no YouTube thumbnail for %s, showing a link instead: %s" $id . }}{{ else with .Value }}{{ $thumb = . }}{{ end }}
+    {{- end }}
+  {{- end }}
+<figure class="project-media">
+  {{- if $thumb }}
+    {{- $thumb = partial "project-media-webp.html" $thumb }}
+  <a class="project-youtube" href="{{ $watch }}" data-youtube="{{ $id }}" rel="noopener" target="_blank" aria-label="Play video: {{ $m.alt }}">
+    <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $m.alt }}" loading="lazy" decoding="async">
+    <span class="project-youtube-play" aria-hidden="true"></span>
+  </a>
+  {{- else }}
+  <a class="project-youtube project-youtube-plain" href="{{ $watch }}" data-youtube="{{ $id }}" rel="noopener" target="_blank">▶ Watch the video: {{ $m.alt }}</a>
+  {{- end }}
+</figure>
+{{- end }}

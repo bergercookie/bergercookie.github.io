@@ -78,9 +78,9 @@
     {{- $url := .url | default (printf "https://github.com/%s" .repo) }}
     {{- $stars := 0 }}
     {{- with .repo }}{{ $stars = partial "github-stars.html" . }}{{ end }}
-    {{- /* "More" opens the whole entry in a popover: for bullets, links, or
-           a description longer than the card's three lines */}}
-    {{- $more := or .points .links (gt (len .description) 130) }}
+    {{- /* "More" opens the whole entry in a popover: for bullets, links,
+           media, or a description longer than the card's three lines */}}
+    {{- $more := or .points .links .media (gt (len .description) 130) }}
     {{- $id := printf "more-%s" (.name | urlize) }}
     <li class="project-item" data-tags="{{ delimit .tags "|" }}">
       <div class="project-item-head">
@@ -93,7 +93,9 @@
           {{- range .tags }}<li><button type="button" data-filter="{{ . }}" title="Show {{ . }} projects">{{ . }}</button></li>{{ end }}
         </ul>
         {{- if $more }}
-        <button type="button" class="project-more" popovertarget="{{ $id }}">More</button>
+        <button type="button" class="project-more" popovertarget="{{ $id }}">
+          {{- with .media }}{{ if or .video .youtube }}<span class="media-hint" title="Has a video">▶</span>{{ else }}<span class="media-hint" title="Has a picture">▣</span>{{ end }}{{ end -}}
+          More</button>
         {{- end }}
       </div>
       {{- if $more }}
@@ -103,6 +105,7 @@
           <a href="{{ $url }}" rel="noopener" target="_blank">{{ .name }}</a>
           {{- if ge $stars 10 }}<span class="stars" title="GitHub stars">★ {{ lang.FormatNumber 0 $stars }}</span>{{ end }}
         </div>
+        {{- with .media }}{{ partial "project-media.html" . }}{{ end }}
         <p>{{ .description | markdownify }}</p>
         {{- with .points }}
         <ul class="project-item-points">
@@ -159,6 +162,39 @@
       tag.closest("[popover]")?.hidePopover();
       show(current === tag.dataset.filter ? "" : tag.dataset.filter);
       bar.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  })();
+
+  // Popover media: videos play while their popover is open, and a YouTube
+  // thumbnail becomes the player only when clicked
+  (() => {
+    const still = !matchMedia("(prefers-reduced-motion: no-preference)").matches;
+    document.querySelectorAll(".project-popover").forEach((pop) => {
+      pop.addEventListener("toggle", (e) => {
+        const open = e.newState === "open";
+        pop.querySelectorAll("video").forEach((v) => {
+          if (open && !still) v.play().catch(() => {});
+          if (!open) v.pause();
+        });
+        // Closing stops a YouTube player by putting the thumbnail back
+        if (!open) {
+          pop.querySelectorAll("iframe[data-thumb]").forEach((f) => f.replaceWith(f.thumb));
+        }
+      });
+    });
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest("a[data-youtube]");
+      if (!link) return;
+      e.preventDefault();
+      const f = document.createElement("iframe");
+      f.src = `https://www.youtube-nocookie.com/embed/${link.dataset.youtube}?autoplay=1`;
+      f.title = link.getAttribute("aria-label") || link.textContent;
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.className = "project-youtube-player";
+      f.dataset.thumb = "";
+      f.thumb = link;
+      link.replaceWith(f);
     });
   })();
 </script>

@@ -9,6 +9,9 @@
 #         size, so bullets (or a description over ~130 characters) go behind
 #         a "More" button that opens the whole entry in a popover.
 # links:  extra links (name, url), on main cards and in a group item's popover.
+# media:  in a group's items, a picture or video at the top of the popover:
+#         image, video + poster, or youtube (a video ID), with alt text.
+#         See layouts/partials/project-media.html.
 
 filters:
   - Robotics
@@ -93,9 +96,9 @@ clusters:
           - Found each robot's pose relative to the others by aligning their occupancy-grid maps.
           - Ad-hoc networking between the robots, so that each sends its raw measurements to the others and they integrate them into their own maps.
         tags: [Robotics, C++, Python]
-        links:
-          - name: Demo video
-            url: https://www.youtube.com/watch?v=4RKS2jrvsYE
+        media:
+          youtube: 4RKS2jrvsYE
+          alt: Multi-robot graph SLAM demo
       - name: mrpt_graphslam_2d
         url: https://github.com/mrpt-ros-pkg/mrpt_slam/tree/HEAD/mrpt_graphslam_2d
         description: "ROS package built on `graphslam-engine`: single and multi-robot graph SLAM from odometry and laser-scan topics. Includes a real-time experiment on a KUKA youBot, with ground truth from ceiling cameras tracking ArUco markers."
@@ -112,10 +115,17 @@ clusters:
         repo: bergercookie/awesome-albert-plugins
         description: A collection of plugins for the Albert launcher, still maintained.
         tags: [Developer tools, Productivity, Python]
+        media:
+          video: images/projects/awesome-albert-plugins.mp4
+          poster: images/projects/awesome-albert-plugins.jpg
+          alt: Search suggestions appearing in the Albert launcher as you type
       - name: send-to-other-browser
         repo: bergercookie/send-to-other-browser
         description: Send the selected tabs to another browser on the same Linux machine. Extensions for Firefox and Chromium browsers, on Mozilla Add-ons and the Chrome Web Store, plus a small native messaging host.
         tags: [Productivity, Python]
+        media:
+          image: images/projects/send-to-other-browser.png
+          alt: The extension's popup after sending the selected tabs to another browser
         links:
           - name: Firefox add-on
             url: https://addons.mozilla.org/en-US/firefox/addon/ff-send-to-other-browser/
@@ -125,14 +135,25 @@ clusters:
         repo: bergercookie/vim-debugstring
         description: Insert printf()-style debug statements in Vim, in many languages.
         tags: [Developer tools]
+        media:
+          video: images/projects/vim-debugstring.mp4
+          poster: images/projects/vim-debugstring.jpg
+          alt: Finding a segfault by adding numbered debug statements to C++ in Vim
       - name: vim-deb-preview
         repo: bergercookie/vim-deb-preview
         description: Open a Debian package in Vim like a zip or tar archive. Edit its files or its control data, and it repackages the .deb and recalculates the md5sums.
         tags: [Developer tools]
+        media:
+          video: images/projects/vim-deb-preview.mp4
+          poster: images/projects/vim-deb-preview.jpg
+          alt: Opening a Debian package in Vim, editing a file inside it, and saving it as a new package
       - name: babypanel
         repo: bergercookie/babypanel
         description: An ESP8266 button panel that logs a baby's routine to Baby Buddy.
         tags: [C++]
+        media:
+          image: images/projects/babypanel.jpg
+          alt: The babypanel, five arcade buttons on a wooden box, labelled diaper, sleep, breast feed, bottle feed and tummy time
 
   - name: Built with AI agents
     intro: Self-hosted apps where AI coding agents wrote most of the code, with me directing the work. tefteri and dinatos also let an AI assistant use them, through MCP.
@@ -145,21 +166,33 @@ clusters:
           - API keys for assistants are stored only as SHA-256 digests, and a request made with a key can't reach sensitive routes such as key management, password change or the settings export.
           - Developed spec-first with Spec Kit and coding agents (Claude Code, OpenCode).
         tags: [Productivity, Python]
+        media:
+          image: images/projects/tefteri.png
+          alt: "tefteri's week view: the committed plan, tasks completed per day, and a burndown chart"
       - name: dinatos
         repo: bergercookie/dinatos
         url: https://bergercookie.dev/dinatos/
         description: Self-hosted workout tracker with web, Android and Linux apps, and a built-in MCP server so AI assistants can use it.
         tags: [Infrastructure]
+        media:
+          image: images/projects/dinatos.png
+          alt: "dinatos's home screen: workouts in the last 30 days, workouts per week, and a calendar of training days"
       - name: cliparr
         repo: bergercookie/cliparr
         url: https://bergercookie.github.io/cliparr/
         description: "Bookmark the moments of your Jellyfin movies and shows that you want to see again. A Go server with SQLite, Flutter apps and a browser extension for Jellyfin's player; built with AI coding agents working to the repo's `AGENTS.md`."
         tags: [Infrastructure]
+        media:
+          image: images/projects/cliparr.png
+          alt: Cliparr's page of saved clips, each a card with a picture from the scene, its quote and its note
       - name: garmin-checklists
         repo: bergercookie/garmin-checklists
         url: https://bergercookie.dev/garmin-checklists/
         description: "Checklists from your task manager on your wrist: a Garmin watch app (Monkey C) for dive kit, pre-flight or packing lists, fed by a small self-hosted FastAPI bridge that pulls them from Vikunja or Trilium."
         tags: [Productivity, Python]
+        media:
+          image: images/projects/garmin-checklists.png
+          alt: A checklist on a Garmin fenix 7, with one item ticked
       - name: fdroid-selfhost
         repo: bergercookie/fdroid-selfhost
         description: "A self-hosted F-Droid repository for your own Android apps, in one Docker container: a Go service that runs fdroidserver and signs the index, a web UI, and an upload API, so release pipelines can publish APKs without SSH and nothing has to be on the public internet."

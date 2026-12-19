@@ -312,3 +312,68 @@
         transition: none;
     }
 }
+
+/* Media in popovers: centred, never upscaled, at most 60% of the screen's height */
+.project-media {
+    margin: 12px 0 14px;
+    border-radius: var(--radius);
+    background: var(--code-bg);
+    overflow: hidden;
+}
+.project-media img,
+.project-media video {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 60vh;
+    margin: auto;
+}
+.project-youtube {
+    position: relative;
+    display: block;
+    box-shadow: none;
+}
+.project-youtube img {
+    width: 100%;
+}
+.project-youtube-play {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 68px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgb(0 0 0 / 0.7);
+    transform: translate(-50%, -50%);
+    transition: background 0.15s;
+}
+.project-youtube-play::after {
+    position: absolute;
+    inset: 50% auto auto 54%;
+    border-block: 11px solid transparent;
+    border-left: 18px solid #fff;
+    transform: translate(-50%, -50%);
+    content: "";
+}
+.project-youtube:hover .project-youtube-play {
+    background: #c4302b;
+}
+.project-youtube-plain {
+    padding: 24px 16px;
+    font-size: 14px;
+    text-align: center;
+}
+.project-youtube-player {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+
+/* A small marker on "More" for entries with a picture or video */
+.media-hint {
+    margin-inline-end: 5px;
+    font-size: 11px;
+    text-decoration: none;
+    display: inline-block;
+}

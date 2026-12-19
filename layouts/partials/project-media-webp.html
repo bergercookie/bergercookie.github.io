@@ -1,0 +1,5 @@
+{{- /* An image as WebP, at most 1280 px wide */ -}}
+{{- if gt .Width 1280 }}
+  {{- return .Resize "1280x webp q82" }}
+{{- end }}
+{{- return .Process "webp q85" }}
