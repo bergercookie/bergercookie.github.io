@@ -1,0 +1,165 @@
+{{- /* /projects/: cards and lists rendered from data/projects.yaml */ -}}
+{{- define "main" }}
+{{- $data := hugo.Data.projects }}
+
+{{- /* Every tag must be a filter chip, so a typo fails the build */}}
+{{- $filters := $data.filters }}
+{{- $all := slice }}
+{{- range $data.flagship }}{{ $all = $all | append (slice .) }}{{ end }}
+{{- range $data.clusters }}{{ range .items }}{{ $all = $all | append (slice .) }}{{ end }}{{ end }}
+{{- range $all }}
+  {{- $name := .name }}
+  {{- range .tags }}
+    {{- if not (in $filters .) }}
+      {{- errorf "data/projects.yaml: %q has tag %q, which isn't one of the filters (%s)" $name . (delimit $filters ", ") }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}
+  <div class="post-description">{{ . }}</div>
+  {{- end }}
+</header>
+
+{{- with .Content }}
+<div class="post-content projects-intro">{{ . }}</div>
+{{- end }}
+
+{{- /* Shown by the script below; without JavaScript every project stays visible */}}
+<div class="project-filters" role="group" aria-label="Filter projects" hidden>
+  <button type="button" class="chip" data-filter="" aria-pressed="true">All</button>
+  {{- range $data.filters }}
+  <button type="button" class="chip" data-filter="{{ . }}" aria-pressed="false">{{ . }}</button>
+  {{- end }}
+</div>
+
+<section class="projects-flagship" aria-label="Main projects">
+  {{- range $data.flagship }}
+  {{- $url := .url | default (printf "https://github.com/%s" (.repo | default "")) }}
+  <article class="project-card" data-tags="{{ delimit .tags "|" }}">
+    <header class="project-card-head">
+      <h2>{{ if or .url .repo }}<a href="{{ $url }}" rel="noopener" target="_blank">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</h2>
+      <div class="project-meta">
+        {{- with .repo }}
+        {{- $stars := partial "github-stars.html" . }}
+        {{- if gt $stars 0 }}<span class="stars" title="GitHub stars">★ {{ lang.FormatNumber 0 $stars }}</span>{{ end }}
+        {{- end }}
+        <span class="years">{{ .years }}</span>
+      </div>
+    </header>
+    <p class="project-tagline">{{ .tagline | markdownify }}</p>
+    <ul class="project-points">
+      {{- range .points }}
+      <li>{{ . | markdownify }}</li>
+      {{- end }}
+    </ul>
+    <footer class="project-card-foot">
+      <ul class="project-tags">
+        {{- range .tags }}<li><button type="button" data-filter="{{ . }}" title="Show {{ . }} projects">{{ . }}</button></li>{{ end }}
+      </ul>
+      <div class="project-links">
+        {{- with .writeup }}<a href="{{ . | relURL }}">Read the write-up</a>{{ end }}
+        {{- with .repo }}<a href="https://github.com/{{ . }}" rel="noopener" target="_blank">Code</a>{{ end }}
+        {{- range .links }}<a href="{{ .url }}" rel="noopener" target="_blank">{{ .name }}</a>{{ end }}
+      </div>
+    </footer>
+  </article>
+  {{- end }}
+</section>
+
+{{- range $data.clusters }}
+<section class="project-cluster">
+  <h2>{{ .name }}</h2>
+  {{- with .intro }}<p class="cluster-intro">{{ . }}</p>{{ end }}
+  <ul class="project-list">
+    {{- range .items }}
+    {{- $url := .url | default (printf "https://github.com/%s" .repo) }}
+    {{- $stars := 0 }}
+    {{- with .repo }}{{ $stars = partial "github-stars.html" . }}{{ end }}
+    {{- /* "More" opens the whole entry in a popover: for bullets, links, or
+           a description longer than the card's three lines */}}
+    {{- $more := or .points .links (gt (len .description) 130) }}
+    {{- $id := printf "more-%s" (.name | urlize) }}
+    <li class="project-item" data-tags="{{ delimit .tags "|" }}">
+      <div class="project-item-head">
+        <a href="{{ $url }}" rel="noopener" target="_blank">{{ .name }}</a>
+        {{- if ge $stars 10 }}<span class="stars" title="GitHub stars">★ {{ lang.FormatNumber 0 $stars }}</span>{{ end }}
+      </div>
+      <p class="project-item-desc">{{ .description | markdownify }}</p>
+      <div class="project-item-foot">
+        <ul class="project-tags">
+          {{- range .tags }}<li><button type="button" data-filter="{{ . }}" title="Show {{ . }} projects">{{ . }}</button></li>{{ end }}
+        </ul>
+        {{- if $more }}
+        <button type="button" class="project-more" popovertarget="{{ $id }}">More</button>
+        {{- end }}
+      </div>
+      {{- if $more }}
+      <div id="{{ $id }}" popover class="project-popover" role="dialog" aria-label="{{ .name }}">
+        <button type="button" class="project-popover-close" popovertarget="{{ $id }}" popovertargetaction="hide" aria-label="Close">×</button>
+        <div class="project-item-head">
+          <a href="{{ $url }}" rel="noopener" target="_blank">{{ .name }}</a>
+          {{- if ge $stars 10 }}<span class="stars" title="GitHub stars">★ {{ lang.FormatNumber 0 $stars }}</span>{{ end }}
+        </div>
+        <p>{{ .description | markdownify }}</p>
+        {{- with .points }}
+        <ul class="project-item-points">
+          {{- range . }}
+          <li>{{ . | markdownify }}</li>
+          {{- end }}
+        </ul>
+        {{- end }}
+        <footer class="project-card-foot">
+          <ul class="project-tags">
+            {{- range .tags }}<li><button type="button" data-filter="{{ . }}" title="Show {{ . }} projects">{{ . }}</button></li>{{ end }}
+          </ul>
+          <div class="project-links">
+            {{- with .repo }}<a href="https://github.com/{{ . }}" rel="noopener" target="_blank">Code</a>{{ end }}
+            {{- if and .url .repo }}<a href="{{ .url }}" rel="noopener" target="_blank">Website</a>{{ end }}
+            {{- range .links }}<a href="{{ .url }}" rel="noopener" target="_blank">{{ .name }}</a>{{ end }}
+          </div>
+        </footer>
+      </div>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+
+<script>
+  (() => {
+    const bar = document.querySelector(".project-filters");
+    const chips = [...bar.querySelectorAll(".chip")];
+    const items = [...document.querySelectorAll("[data-tags]")];
+    const clusters = [...document.querySelectorAll(".project-cluster")];
+    let current = "";
+    const show = (tag) => {
+      current = tag;
+      chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.filter === tag)));
+      items.forEach((el) => {
+        el.hidden = tag !== "" && !el.dataset.tags.split("|").includes(tag);
+      });
+      clusters.forEach((s) => {
+        s.hidden = !s.querySelector(".project-item:not([hidden])");
+      });
+    };
+    bar.hidden = false;
+    document.querySelector("main").classList.add("tags-clickable");
+    bar.addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (chip) show(chip.dataset.filter);
+    });
+    // A tag on a card or in a popover filters by it; clicking the active one shows all again
+    document.addEventListener("click", (e) => {
+      const tag = e.target.closest(".project-tags button");
+      if (!tag) return;
+      tag.closest("[popover]")?.hidePopover();
+      show(current === tag.dataset.filter ? "" : tag.dataset.filter);
+      bar.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  })();
+</script>
+{{- end }}

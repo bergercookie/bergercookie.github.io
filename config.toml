@@ -18,6 +18,11 @@ pagerSize = 5
 [caches.images]
 dir = ":cacheDir/images"
 
+# GitHub star counts on /projects/ (layouts/partials/github-stars.html)
+[caches.getresource]
+dir = ":cacheDir/:project"
+maxAge = "12h"
+
 [outputs]
 home = ["HTML", "RSS", "JSON"]
 

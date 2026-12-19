@@ -1,0 +1,27 @@
+{{- /*
+  Star count of a GitHub repo, fetched at build time.
+  Context: the repo as "owner/name". Returns 0 when GitHub can't be reached
+  or rate-limits the build (with a warning in the build log); callers then
+  leave the badge out. Set HUGO_GITHUB_TOKEN (CI passes GITHUB_TOKEN) for a
+  higher rate limit. Responses are cached per [caches.getresource] in
+  config.toml.
+*/ -}}
+{{- $repo := . }}
+{{- $stars := 0 }}
+{{- $headers := dict "Accept" "application/vnd.github+json" }}
+{{- with getenv "HUGO_GITHUB_TOKEN" }}
+  {{- $headers = merge $headers (dict "Authorization" (printf "Bearer %s" .)) }}
+{{- end }}
+{{- $url := printf "https://api.github.com/repos/%s" $repo }}
+{{- with try (resources.GetRemote $url (dict "headers" $headers)) }}
+  {{- with .Err }}
+    {{- warnf "github-stars: no star count for %s, badge left out: %s" $repo . }}
+  {{- else with .Value }}
+    {{- with (. | transform.Unmarshal).stargazers_count }}
+      {{- $stars = . }}
+    {{- end }}
+  {{- else }}
+    {{- warnf "github-stars: no star count for %s, badge left out: empty response" $repo }}
+  {{- end }}
+{{- end }}
+{{- return $stars }}

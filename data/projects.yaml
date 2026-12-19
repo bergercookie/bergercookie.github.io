@@ -1,0 +1,157 @@
+# Projects shown on /projects/ (layouts/projects/list.html).
+#
+# repo:   GitHub owner/name. The star count is fetched from GitHub at build
+#         time; if that fails, the badge is left out and the build warns.
+# tags:   used by the filter chips. Each must be one of `filters`, or the
+#         build fails.
+# writeup: optional link to a case study on this site, e.g. /post/<slug>/
+# points: in a group's items, optional bullets. Small cards all have the same
+#         size, so bullets (or a description over ~130 characters) go behind
+#         a "More" button that opens the whole entry in a popover.
+# links:  extra links (name, url), on main cards and in a group item's popover.
+
+filters:
+  - Robotics
+  - Infrastructure
+  - Developer tools
+  - Productivity
+  - Rust
+  - Python
+  - C++
+
+flagship:
+  - name: asm-lsp
+    repo: bergercookie/asm-lsp
+    years: 2020 – today
+    tagline: A language server for assembly, so editors understand assembly the way they understand C.
+    tags: [Developer tools, Rust]
+    points:
+      - Hover documentation, autocompletion, signature help, go-to-definition and references for assembly files.
+      - Covers x86, x86-64, ARM, RISC-V, Z80, AVR and 6502, and the GAS, Go, MASM, NASM, ca65, AVR and FASM assemblers.
+      - Configured per project with an `.asm-lsp.toml`; shipped on crates.io and as prebuilt binaries.
+    links:
+      - name: crates.io
+        url: https://crates.io/crates/asm-lsp
+
+  - name: syncall
+    repo: bergercookie/syncall
+    years: 2017 – today
+    tagline: Bi-directional sync between task and note services, such as Taskwarrior, Google Calendar, Notion and Asana.
+    tags: [Productivity, Python]
+    points:
+      - "Seven synchronizations, each its own command: Taskwarrior with Google Tasks, Google Calendar, Notion, Google Keep, Asana and any CalDAV server, plus local files with Google Keep."
+      - "Built to be extended: a new service means implementing one synchronization side and its conversions, then reusing the rest."
+      - "Published on PyPI, on top of three libraries I also publish: [item_synchronizer](https://github.com/bergercookie/item_synchronizer) for the synchronization itself, [taskw-ng](https://github.com/bergercookie/taskw-ng) for Taskwarrior, and [bubop](https://github.com/bergercookie/bubop) for shared helpers."
+    links:
+      - name: PyPI
+        url: https://pypi.org/project/syncall/
+
+  - name: graphslam-engine (MRPT)
+    url: https://github.com/MRPT/mrpt/tree/HEAD/doc/graphslam-engine-guide
+    years: 2016 – 2018
+    tagline: Graph-based SLAM for one robot or several, in the Mobile Robot Programming Toolkit.
+    tags: [Robotics, C++]
+    points:
+      - Extended MRPT's graph-SLAM library and wrote its `graphslam-engine` application, as my Google Summer of Code 2016 project.
+      - "Built to be swapped out: the engine runs interchangeable decider classes, which choose when to add nodes and edges to the graph, and graph optimizers."
+      - Mentored Google Summer of Code students for MRPT in 2017 and 2018.
+    links:
+      - name: Guide
+        url: https://github.com/MRPT/mrpt/tree/HEAD/doc/graphslam-engine-guide
+      - name: GSoC 2016 project
+        url: https://summerofcode.withgoogle.com/archive/2016/projects/6025600208732160/
+
+  - name: Self-hosted platform
+    years: 2024 –
+    tagline: My home infrastructure, run like a small production platform and kept entirely as code.
+    tags: [Infrastructure]
+    points:
+      - About 50 services in Docker Compose across two home servers and a cloud VM; a git push redeploys only the services that changed.
+      - Network, firewall and DNS on OpenWrt routers managed with Ansible; TLS for every service via DNS-01; remote access over a self-hosted Headscale (WireGuard) VPN.
+      - Presented it as "Self-hosting 101" at the Linux user group in Thessaloniki, over two sessions.
+    links:
+      - name: Session 1 slides
+        url: https://github.com/bergercookie/presentation-selfhosted-greeklug/blob/master/session0.pdf
+      - name: Session 2 slides
+        url: https://github.com/bergercookie/presentation-selfhosted-greeklug/blob/master/session1.pdf
+
+clusters:
+  - name: Robotics & SLAM
+    intro: More SLAM and computer vision, after graphslam-engine.
+    items:
+      - name: Multi-robot graph SLAM
+        repo: bergercookie/csl_mr_slam
+        description: "My MEng thesis at [NTUA](https://www.ntua.gr/en/): several robots building one map together, on the Control Systems Lab's robots. `csl_mr_slam` sets them up, with multimaster_fkie for communication between the ROS agents."
+        points:
+          - Simulated the whole multi-robot setup in Gazebo, with the robots driven by teleoperation.
+          - Found each robot's pose relative to the others by aligning their occupancy-grid maps.
+          - Ad-hoc networking between the robots, so that each sends its raw measurements to the others and they integrate them into their own maps.
+        tags: [Robotics, C++, Python]
+      - name: mrpt_graphslam_2d
+        url: https://github.com/mrpt-ros-pkg/mrpt_slam/tree/HEAD/mrpt_graphslam_2d
+        description: "ROS package built on `graphslam-engine`: single and multi-robot graph SLAM from odometry and laser-scan topics. Includes a real-time experiment on a KUKA youBot, with ground truth from ceiling cameras tracking ArUco markers."
+        tags: [Robotics, C++]
+      - name: cv-detectors-rs
+        repo: bergercookie/cv-detectors-rs
+        description: Computer-vision feature detectors written from scratch in Rust, including a FAST detector.
+        tags: [Robotics, Rust]
+
+  - name: Smaller tools
+    intro: Small tools I wrote for my own workflow.
+    items:
+      - name: awesome-albert-plugins
+        repo: bergercookie/awesome-albert-plugins
+        description: A collection of plugins for the Albert launcher, still maintained.
+        tags: [Developer tools, Productivity, Python]
+      - name: send-to-other-browser
+        repo: bergercookie/send-to-other-browser
+        description: Send the selected tabs to another browser on the same Linux machine. Extensions for Firefox and Chromium browsers, on Mozilla Add-ons and the Chrome Web Store, plus a small native messaging host.
+        tags: [Productivity, Python]
+        links:
+          - name: Firefox add-on
+            url: https://addons.mozilla.org/en-US/firefox/addon/ff-send-to-other-browser/
+          - name: Chrome Web Store
+            url: https://chromewebstore.google.com/detail/send-to-other-browser/aidoknmhcobkkpkgldckffccnnoadifo
+      - name: vim-debugstring
+        repo: bergercookie/vim-debugstring
+        description: Insert printf()-style debug statements in Vim, in many languages.
+        tags: [Developer tools]
+      - name: vim-deb-preview
+        repo: bergercookie/vim-deb-preview
+        description: Open a Debian package in Vim like a zip or tar archive. Edit its files or its control data, and it repackages the .deb and recalculates the md5sums.
+        tags: [Developer tools]
+      - name: babypanel
+        repo: bergercookie/babypanel
+        description: An ESP8266 button panel that logs a baby's routine to Baby Buddy.
+        tags: [C++]
+
+  - name: LLM-based projects
+    intro: Self-hosted apps I build with AI coding agents. tefteri and dinatos also let an AI assistant use them, through MCP.
+    items:
+      - name: tefteri
+        repo: bergercookie/tefteri
+        description: Plan and do your daily work. A Python backend and a Flutter client that sync with your own task, calendar and note apps (Vikunja, Google Calendar, Trilium Next).
+        points:
+          - A built-in MCP server, so an AI assistant can work with your tasks and calendar. It is stateless, and each tool is a thin layer over the app's own REST API, called in-process, so it gets the same checks, data and errors as the app.
+          - API keys for assistants are stored only as SHA-256 digests, and a request made with a key can't reach sensitive routes such as key management, password change or the settings export.
+          - Developed spec-first with Spec Kit and coding agents (Claude Code, OpenCode).
+        tags: [Productivity, Python]
+      - name: dinatos
+        repo: bergercookie/dinatos
+        url: https://bergercookie.dev/dinatos/
+        description: Self-hosted workout tracker with web, Android and Linux apps, and a built-in MCP server so AI assistants can use it.
+        tags: [Infrastructure]
+      - name: cliparr
+        repo: bergercookie/cliparr
+        url: https://bergercookie.github.io/cliparr/
+        description: "Bookmark the moments of your Jellyfin movies and shows that you want to see again. A Go server with SQLite, Flutter apps and a browser extension for Jellyfin's player; built with AI coding agents working to the repo's `AGENTS.md`."
+        tags: [Infrastructure]
+      - name: garmin-checklists
+        repo: bergercookie/garmin-checklists
+        url: https://bergercookie.dev/garmin-checklists/
+        description: "Checklists from your task manager on your wrist: a Garmin watch app (Monkey C) for dive kit, pre-flight or packing lists, fed by a small self-hosted FastAPI bridge that pulls them from Vikunja or Trilium."
+        tags: [Productivity, Python]
+      - name: fdroid-selfhost
+        repo: bergercookie/fdroid-selfhost
+        description: "A self-hosted F-Droid repository for your own Android apps, in one Docker container: a Go service that runs fdroidserver and signs the index, a web UI, and an upload API, so release pipelines can publish APKs without SSH and nothing has to be on the public internet."
+        tags: [Infrastructure]

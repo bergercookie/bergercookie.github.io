@@ -62,6 +62,8 @@ jobs:
           # Shown in every page's footer (layouts/partials/extend_footer.html)
           HUGO_PARAMS_BUILDCOMMIT: ${{ github.sha }}
           HUGO_PARAMS_BUILDCOMMITURL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}
+          # Higher GitHub API limit for the star counts on /projects/
+          HUGO_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           hugo version
           hugo build \
