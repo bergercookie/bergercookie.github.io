@@ -1,8 +1,9 @@
 # Links lychee should skip (one regex per line). Read by pre-commit and CI.
 
-# Separate GitHub Pages site (bergercookie/photography), not in this repo
-^https://bergercookie\.dev/photography/?$
-^file://.*/photography/?$
+# Separate GitHub Pages sites under this domain, each from its own repo
+# (bergercookie/photography, /dinatos, /garmin-checklists), not in this one
+^https://bergercookie\.dev/(photography|dinatos|garmin-checklists)/?$
+^file://.*/public/(photography|dinatos|garmin-checklists)/?$
 
 # Known broken links copied from the syncall READMEs; fix, then delete these
 /projects/misc/gcal-json-btn\.png$
