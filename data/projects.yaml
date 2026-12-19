@@ -113,7 +113,7 @@ clusters:
     items:
       - name: awesome-albert-plugins
         repo: bergercookie/awesome-albert-plugins
-        description: A collection of plugins for the Albert launcher, still maintained.
+        description: A collection of plugins for the Albert launcher
         tags: [Developer tools, Productivity, Python]
         media:
           video: images/projects/awesome-albert-plugins.mp4
@@ -139,6 +139,9 @@ clusters:
           video: images/projects/vim-debugstring.mp4
           poster: images/projects/vim-debugstring.jpg
           alt: Finding a segfault by adding numbered debug statements to C++ in Vim
+        links:
+          - name: Talk at Vim London
+            url: https://www.youtube.com/watch?v=cJIoH5r2zSk
       - name: vim-deb-preview
         repo: bergercookie/vim-deb-preview
         description: Open a Debian package in Vim like a zip or tar archive. Edit its files or its control data, and it repackages the .deb and recalculates the md5sums.
