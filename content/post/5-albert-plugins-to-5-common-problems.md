@@ -161,6 +161,7 @@ GitHub or `imdb` to search on IMDB.
 Here's how it looks:
 
 | ![](/images/albert-demos2/albert-suggestions-demo.gif) | ![](/images/albert-demos2/albert-suggestions-demo2.gif) |
+| :-: | :-: |
 | ![](/images/albert-demos2/albert-suggestions-demo3.gif) | ![](/images/albert-demos2/search_plugins.png) |
 
 Using one of these plugins, for example the one that searches on Google, you can

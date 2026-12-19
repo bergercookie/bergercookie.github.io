@@ -33,7 +33,7 @@ Here's the original image that we'll be working on:
 We first load and initialise all the necessary modules and objects that we'll
 need
 
-{{< highlight python "linenos=table" >}}
+```python {linenos=table}
   # various imports
   import cv2, sys, dlib, time, math
   import numpy as np
@@ -42,19 +42,19 @@ need
   from typing import Tuple
   from cv_helpers import *
   from helpers import *
-{{< / highlight >}}
+```
 
 Note that `cv_helpers` and `helpers` are personal modules, mainly for debugging
 / visualisation purposes.
 
 We then load the dlib 68 point face detector:
 
-{{< highlight python "linenos=table" >}}
+```python {linenos=table}
   path = Path(__file__).absolute().parent
   predictor_path =  path / "shape_predictor_68_face_landmarks.dat"
   faceDetector = dlib.get_frontal_face_detector()
   landmarkDetector = dlib.shape_predictor(str(predictor_path))
-{{< / highlight >}}
+```
 
 Notice that we're taking the absolute path to the trained predictor; That's the
 correct way of opening files since this allows you to run the application
@@ -62,17 +62,17 @@ regardless your working directory. We then load the image via the `cv2.imread`
 function, taking care of the BGR -> RGB conversion since OpenCV uses the `BGR`
 format and finally we detect the face landmarks:
 
-{{< highlight python "linenos=table" >}}
+```python {linenos=table}
   im = cv2.imread(str(path / "girl-no-makeup.jpg"))
   imDlib = cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
   landmarks = fbc.getLandmarks(faceDetector, landmarkDetector, im)
-{{< / highlight >}}
+```
 
 To verify that we've loaded the image and we've detected the required features
 succesfully, we can plot the original image, along with it superimposed by the
 detected features. To do that, we'll make use of the following helper functions:
 
-{{< highlight python "linenos=table" >}}
+```python {linenos=table}
   def mark_points_in_img(img: np.ndarray, points, inplace=True) -> np.ndarray:
       """
       Each one of the points in the `points` sequence is marked by a circle and its corresponding
@@ -130,15 +130,15 @@ detected features. To do that, we'll make use of the following helper functions:
           fig.add_subplot(rows, cols, i + 1)
           plt.imshow(img)
       plt.show()
-{{< / highlight >}}
+```
 
 And now to put these functions to good use:
 
-{{< highlight python "linenos=table" >}}
+```python {linenos=table}
   # Copy the image - keep the original intact
   im1 = mark_points_in_img(imDlib, landmarks, inplace=False)
   plt_imshow(imDlib, im1)
-{{< / highlight >}}
+```
 
 And here's the result:
 
@@ -158,7 +158,7 @@ To apply lipstick to the girl in the image, we follow the steps below:
 4. Finally do an alpha-blend of the two images (original girl image, lipsticks
    only image) giving a higher weight to the girl
 
-{{< highlight python "linenos=table" >}}
+```python {linenos=table}
   im_lipstick = im.copy()
 
   # gather the indexes of the outer and inner  lip cavities
@@ -183,27 +183,25 @@ To apply lipstick to the girl in the image, we follow the steps below:
   im_lipstick = cv2.addWeighted(im, alpha, im_lipstick_only, 1 - alpha, 0.0)
 
   plt_imshow(im, im_lipstick, is_bgr=True)
-
-{{< / highlight >}}
+```
 
 Here's how the girl looks after having applied the lipstick:
 
 ![original image](/images/opencv/proj1-lipstick.png)
 
-
 ## Applying blush
 
 Let's start where we left off at the previous section,
 
-{{< highlight python "linenos=table" >}}
+```python {linenos=table}
   im = im_lipstick
   im = cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
-{{< / highlight >}}
+```
 
 Our goal is to use a second image, let's call it `im2` which has intense blush
 characteristics, and try to somehow blend it with our original image, `im`. To
 do that, we first normalise both `im` and `im2` to a specifc size and using
-specific features and distances as reference for  the normalisation. For this,
+specific features and distances as reference for the normalisation. For this,
 as in the first step, we will use the `fbc.normalizeImagesAndLandmarks` function
 provided in the course material. However, instead of using the corners of the
 eyes, as the points for normalisation , we will instead use the distance between
@@ -211,7 +209,7 @@ the cheek bones. Thus we add an extra class to encode this extra information,
 and we change the signature of the `fbc.normalizeImagesAndLandmarks` function as
 follows:
 
-{{< highlight python "linenos=table" >}}
+```python {linenos=table}
   class PointsForNormalisation:
       loc0: Tuple[int, int] = (0, 0)
       loc1: Tuple[int, int] = (0, 0)
@@ -234,11 +232,11 @@ follows:
       else:
           # business as usual
           # use corners of eyes
-{{< / highlight >}}
+```
 
 We then execute the normalisation as follows:
 
-{{< highlight python "linenos=table" >}}
+```python {linenos=table}
   dst_shape = (600, 600)
   landmarks_arr = np.array(landmarks)
 
@@ -270,17 +268,18 @@ We then execute the normalisation as follows:
                                                                            dst_shape[1]))
   landmarks2 = [(la[0], la[1]) for la in landmarks_arr2]
   assert im2.shape[:-1] == dst_shape
-{{< / highlight >}}
+```
 
 Let's verify that the normalisation works as expected:
-{{< highlight python "linenos=table" >}}
+
+```python {linenos=table}
   plt_imshow(
       cv2.cvtColor(im_lipstick, cv2.COLOR_BGR2RGB),
       cv2.cvtColor(im2_orig, cv2.COLOR_BGR2RGB),
       im,
       im2,
   )
-{{< / highlight >}}
+```
 
 ![original image](/images/opencv/proj1-normalisation.png)
 
@@ -293,7 +292,7 @@ cheeks as the mask.
 
 Here's how I finally implemented it:
 
-{{< highlight python "linenos=table" >}}
+```python {linenos=table}
   # Find the center of each cheek - that's where the kernel of the blush will be
   def get_cheek_loc(a: tuple, b: tuple):
       # return (a[0] + b[0])//2, (a[1] + b[1])//2
@@ -322,7 +321,7 @@ Here's how I finally implemented it:
   dst = cv2.seamlessClone(np.uint8(im2), im, mask1, cheek1_xy, cv2.NORMAL_CLONE)
   dst = cv2.seamlessClone(np.uint8(im2), dst, mask2, cheek2_xy, cv2.NORMAL_CLONE)
   plt_imshow(im, im2_, dst)
-{{< / highlight >}}
+```
 
 Here's how the final image looks like:
 

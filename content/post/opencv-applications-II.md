@@ -34,7 +34,7 @@ showtoc: true
 
 ### OpenCV - Rescale an image - keep ratio
 
-{{< highlight python >}}
+```python
 import cv2
 
 # Load image
@@ -57,11 +57,11 @@ cv2.waitKey(0) # Display the image infinitely until any keypress
 # in case you want to kill the window
 
 cv2.destroyAllWindows()
-{{< / highlight >}}
+```
 
 ### OpenCV - imshow but keep it until <ESC> pressed
 
-{{< highlight python >}}
+```python
 import cv2
 import time
 
@@ -75,8 +75,7 @@ cv2.imshow(winname, img)
         time.sleep(0.2)
 
     cv2.destroyWindow(winname)()
-
-{{< / highlight >}}
+```
 
 ## Hints & Tricks
 
@@ -87,7 +86,7 @@ cv2.imshow(winname, img)
 
 ## Useful Links
 
-- [dlib]( http://dlib.net/ )
+- [dlib](http://dlib.net/)
 - [OpenFace](https://github.com/cmusatyalab/openface)
 - [Demystifying Face Recognition: Face Alignment](https://melgor.github.io/blcv.github.io/static/2017/12/28/demystifying-face-recognition-iii-face-preprocessing)
   - So we were not able to confirm that using aligned images for model learned on cropped faces boost the accuracy.

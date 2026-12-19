@@ -51,24 +51,24 @@ plugin does:
 - [Taskwarrior](https://taskwarrior.org/): Interact with taskwarrior - fuzzy search on title, change status
   of task
 - [Zoopla](https://www.zoopla.co.uk/) - Search Property to Buy, Rent, House Prices
-- [Xkcd](https://xkcd.com/) - Fetch xkcd comics  - do fuzzy search on title
+- [Xkcd](https://xkcd.com/) - Fetch xkcd comics - do fuzzy search on title
 - [Google Maps](https://maps.google.com) - Fetch instructions from/to a specific place, optionally via
   specific transportation means
 - Suggestions-enabled search for various websites using
-    [googler](https://github.com/jarun/googler). For example:
+  [googler](https://github.com/jarun/googler). For example:
 
-    Google
-    Amazon
-    Youtube
-    Github
-    Ebay
-    IMDB
-    ...
-
+  Google
+  Amazon
+  Youtube
+  Github
+  Ebay
+  IMDB
+  ...
 
 Here are some demo pictures of these plugins:
 
 | ![](/images/albert-demos/albert-suggestions-demo2.gif) | ![](/images/albert-demos/albert-suggestions-demo.gif) |
+| :-: | :-: |
 | ![](/images/albert-demos/albert-suggestions-demo3.gif) | ![](/images/albert-demos/taskwarrior-demo.gif) |
 | ![](/images/albert-demos/xkcd-demo.gif) | ![](/images/albert-demos/youtube-demo.gif) |
 
@@ -100,7 +100,7 @@ usecases:
   package](https://github.com/bergercookie/awesome-albert-plugins/tree/master/cookiecutter)
   layout that I have been using for spawning new Albert plugins:
 
-  {{< highlight sh >}}
+  ```sh
     cookiecutter/
     ├── cookiecutter.json
     ├── {{cookiecutter.plugin_name}}
@@ -110,11 +110,11 @@ usecases:
     │   │   └── demo.gif
     │   └── README.md
     └── README.md
-  {{< / highlight >}}
+  ```
 
   And here are the modifiable variables when creating a new plugin:
 
-  {{< highlight json "linenos=table" >}}
+  ```json {linenos=table}
   {
       "author": "Nikos Koukis",
       "plugin_name": "albert_plugin",
@@ -125,7 +125,7 @@ usecases:
       "albert_plugin_interface": "v0.2",
       "version": "0.1.0"
   }
-  {{< / highlight >}}
+  ```
 
 - Give the user an easy way of raising issues and bugs
 
@@ -137,7 +137,7 @@ usecases:
   a snippet of code that I've been using so that errors are not left unnoticed
   as well as an easy way for the user to report the bug:
 
-  {{< highlight python "linenos=table" >}}
+  ```python {linenos=table}
   import traceback
 
   if query.isTriggered:
@@ -161,7 +161,7 @@ usecases:
           )
 
     return results
-  {{< / highlight >}}
+  ```
 
   Now, in case an exception is raised during runtime, the user is greeted with
   the following message:
@@ -174,14 +174,14 @@ usecases:
 - Have a setup phase for checking that all the requirements for your plugin are
   in place
 
-  In case more setup steps are required (e.g., login credentials)  that can
+  In case more setup steps are required (e.g., login credentials) that can
   happen as part of the first albert plugin run(s). In my case, I've been using
   a `setup` function called at the start of the plugin that checks that all the
   requirements are in-place before actually going through the main plugin
   functionality. Here's a sample of how the setup phase works for the JIRA
   plugin:
 
-  {{< highlight python "linenos=table" >}}
+  ```python {linenos=table}
   if query.isTriggered:
       try:
           results_setup = setup(query)
@@ -255,8 +255,7 @@ usecases:
           data = f.readline().strip().split()[0]
 
       return data
-
-  {{< / highlight >}}
+  ```
 
   Thus, in this case, on the fist run, the user will have to write their
   username and server on the albert prompt, which will be saved in appropriate

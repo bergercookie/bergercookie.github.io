@@ -29,16 +29,15 @@ This is a really ugly hack, but it gets the job done. Since we don't care much
 about the name, we set it so that if the user provides both of them at the same
 time, they get a descriptive message back.
 
-{{< highlight xml >}}
-
+```xml
 <!-- arg1 XOR arg2 -->
 <arg if="$(eval (arg1 != '') == (arg2 != ''))" name="Please_Set_Exclusively_Either_Arg1_Or_Arg2"/>
 <arg if="$(eval (arg1 != '') == (arg2 != ''))" name="dummy" value="$(arg Please_Set_Exclusively_Either_Arg1_Or_Arg2)"/>
-{{< / highlight >}}
+```
 
 ### Set a parameter based on an environment variable, fallback to a default
 
-{{< highlight xml >}}
+```xml
 <launch>
 <arg name="mydefault" value="kalimera"/>
 <arg if="$(eval optenv('KALIMERA') != '')" name="kalimera" value="$(env KALIMERA)"/>
@@ -46,13 +45,13 @@ time, they get a descriptive message back.
 
 <param name="kalimera" value="$(arg kalimera)"/>
 </launch>
-{{< / highlight >}}
+```
 
 ### How to debug launchfile execution
 
 See the following CLI arguments
 
-{{< highlight bash >}}
+```bash
 --wait
 Delay the launch until a roscore is detected.
 
@@ -70,16 +69,16 @@ Enable verbose printing. Useful for tracing roslaunch file parsing.
 
 --dump-params
 Print parameters in launch file in YAML format.
-{{< / highlight >}}
+```
 
 ### Roslaunch conditional <arg>
 
-{{< highlight xml >}}
+```xml
 <include file="..." >
 <arg if="$(arg var1)" name="var" value="value" />
 <arg unless="$(arg var1)" name="var" value="value2" />
 </include>
-{{< / highlight >}}
+```
 
 ### Visualise topics/services/images etc from the command line (without X/OpenGL):
 
@@ -87,25 +86,25 @@ Use [rosshow](https://github.com/dheera/rosshow)
 
 ### Kill ros/gazebo related processes
 
-{{< highlight bash >}}
+```bash
 ps -ef | grep -E ros\|melodic | awk '{print 2}' | xargs kill -9
-{{< / highlight >}}
+```
 
 ### How do I debug a URDF file and its transforms?
 
 Use the urdfdom tools (independent package)
 
-{{< highlight bash >}}
+```bash
 apt-get install liburdfdom-tools graphviz
 urdf_to_graphiz <path-to-your-urdf
-{{< / highlight >}}
+```
 
 You can also use the `xacro` package and the `check_urdf` tool:
 
-{{< highlight bash >}}
+```bash
 rosrun xacro xacro.py `rospack find pr2_description`/robots/pr2.urdf.xacro -o /tmp/pr2.urdf
 check_urdf pr2.urdf
-{{< / highlight >}}
+```
 
 ### [ERROR]: Creation of publisher failed: unknown error handler name 'rosmsg'
 
@@ -123,55 +122,55 @@ Remove its cache, then it works: `rm ~/.config/ros.org/rqt_gui.ini`
 
 Disable install space.
 
-{{< highlight bash >}}
+```bash
 catkin clean
 catkin build <package-name> --no-install
-{{< / highlight >}}
+```
 
 ### Run catkin for the package in the current directory:
 
-{{< highlight bash >}}
+```bash
 catkin build --this -DCMAKE...
-{{< / highlight >}}
+```
 
 ### Publish to `/move_base_simple/goal`:
 
-{{< highlight bash >}}
+```bash
 rostpic pub /move_base_simple/goal geometry_msgs/PoseStamped '{header: {stamp: now, frame_id: "map"}, pose: {position: {x: 1.0, y: 0.0, z: 0.0}, orientation: {w: 1.0}}}'
-{{< / highlight >}}
+```
 
 [Source](https://answers.ros.org/question/47973/publishing-to-move_base_simplegoal/)
 
 ### image_transport plugins - how to setup:
 
-{{< highlight bash >}}
+```bash
 sudo apt-get install ros-melodic-\*-image-transport
 rosrun image_transport republish compressed /in/compressed:=/<path-to-topic>/compressed_image0 "raw" out:=/<path-to-topic>/image0
-{{< / highlight >}}
+```
 
 [Source](http://wiki.ros.org/image_transport/Tutorials/ManagingPlugins)
 
 ### Use `ninja` when building with `catkin_make`
 
-{{< highlight bash >}}
+```bash
 catkin_make --use-ninja --cmake-args -DCMAKE_BUILD_TYPE=Release
-{{< / highlight >}}
+```
 
 ### Adjust logger verbosity - inspect "debug" messages:
 
 Run the rqt_logger_level GUI:
 
-{{< highlight bash >}}
+```bash
 rosrun rqt_logger_level rqt_logger_level
-{{< / highlight >}}
+```
 
 Alternatively adjust it using the service call:
 
-{{< highlight bash >}}
+```bash
 rosservice list
 rosservice call /rviz_123/get_loggers <tab><tab>
 rosservice call /rviz_123/set_logger_level <tab><tab>
-{{< / highlight >}}
+```
 
 ### Adjust the logger verbosity from the start of the run
 
@@ -186,8 +185,7 @@ Anything defined in this config file will override the default config file.
 
 A simple example:
 
-{{< highlight conf >}}
-
+```conf
 # Set the default ros output to warning and higher
 
 log4j.logger.ros=WARN
@@ -195,49 +193,48 @@ log4j.logger.ros=WARN
 # Override my package to output everything
 
 log4j.logger.ros.my_package_name=DEBUG
-{{< / highlight >}}
+```
 
 ### List all available plugins of a particular package
 
-{{< highlight bash >}}
+```bash
 rospack plugins --attrib=plugin nav_core
-{{< / highlight >}}
+```
 
 See also: http://wiki.ros.org/pluginlib
 
 ### Have detailed output for debugging
 
-{{< highlight bash >}}
-
+```bash
 # Try one of the following
 
 export ROSCONSOLE_FORMAT='[${severity}] [${time}]: ${message}' # default
 export ROSCONSOLE_FORMAT='${severity} | ${time} | ${message}'
 export ROSCONSOLE_FORMAT='${severity} | ${node} | ${time} | ${message} | ${file}:${line}'
 export ROSCONSOLE_FORMAT='${severity} | ${node} - ${thread} | ${time} | ${message} | +${line} ${file}'
-{{< / highlight >}}
+```
 
 ### ROS Unittesting
 
 If you use only `gtest` then you have to add your target like this:
 
-{{< highlight cmake >}}
+```cmake
 catkin*add_gtest(UT*${PROJECT_NAME} test/test_file.cpp
 ...)
-{{< / highlight >}}
+```
 
 However, if you also use `gmock` then you should use `catkin_add_gmock` instead!
 
-{{< highlight cmake >}}
+```cmake
 catkin*add_gmock(UT*{PROJECT_NAME} test/test_file.cpp
 ...)
-{{< / highlight >}}
+```
 
 To run all the tests:
 
-{{< highlight bash >}}
+```bash
 catkin_make run_tests
-{{< / highlight >}}
+```
 
 Notice that the previous call will return a 0 (success) error code in any case
 even if the tests fail.
@@ -245,9 +242,9 @@ even if the tests fail.
 To get a summary and get the appropriate error code you can either run `catkin_test_results`
 or the `CTest` target `test`:
 
-{{< highlight bash >}}
+```bash
 catkin_make test
-{{< / highlight >}}
+```
 
 Source: https://github.com/ros/catkin/issues/576
 
@@ -255,26 +252,26 @@ Source: https://github.com/ros/catkin/issues/576
 
 Query the master; from C++ use something like this:
 
-{{< highlight cpp >}}
+```cpp
 #include <ros/master.h>
 // see /opt/ros/<ros-version>/include/ros/master.h for more details on this
 // struct
 ros::master::V_TopicInfo allTopics;
 ros::master::getTopics(allTopics);
-{{< / highlight >}}
+```
 
 [Source](https://answers.ros.org/question/256251/how-to-obtain-list-of-all-available-topics-python/?answer=256260#post-id-256260)
 
 ### Remap a topic in the same TF Tree
 
-{{< highlight xml >}}
+```xml
 <node name="remapper" pkg="tf_remapper_cpp" type="tf_remap">
 <rosparam param="mappings">[{old: /slamcore/map, new: /kalimera}]</rosparam>
 
   <param name="old_tf_topic_name" value="/tf" />
   <param name="new_tf_topic_name" value="/tf" />
 </node>
-{{< / highlight >}}
+```
 
 ## More Useful links
 
@@ -289,7 +286,7 @@ ros::master::getTopics(allTopics);
 
 - [REP-117](https://www.ros.org/reps/rep-0117.html):
   - Readings too close to measure -> `-Inf`
-  - Invalid measurements -> ` NaN`
+  - Invalid measurements -> `NaN`
   - Readings of no return -> `+Inf`
 - [REP-118](https://www.ros.org/reps/rep-0118.html)
   - Representing depth data

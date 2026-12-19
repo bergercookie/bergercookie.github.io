@@ -160,8 +160,7 @@ I use i3 mainly for the following:
   automatically take its place based on the corresponding workspace. You can
   do it with simple rules in your i3 config file. For example:
 
-  {{< highlight sh "linenos=table" >}}
-
+  ```sh {linenos=table}
   # assign apps to workspaces
 
   assign [class="Firefox"] $ws_www
@@ -179,7 +178,7 @@ I use i3 mainly for the following:
   assign [class="Pcmanfm"] $ws_fm
   assign [class="Vmplayer"] $ws_win
   assign [class="vlc"] $ws_www
-  {{< / highlight >}}
+  ```
 
 - Support for beautiful dock with reasonable configuration and time spent, via
   the use of powerline symbols +

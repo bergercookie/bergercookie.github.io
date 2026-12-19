@@ -1,0 +1,22 @@
+# rumdl Markdown linter (https://github.com/rvben/rumdl), run by pre-commit.
+# Auto-fix what it can with: rumdl fmt content
+[global]
+flavor = "hugo" # Goldmark: attribute lists, Hugo shortcodes
+disable = [
+  "MD001", # heading levels may skip; posts predate the linter
+  "MD013", # line length: prose lines wrap freely
+  "MD025", # several level-1 headings per post are fine here
+  "MD026", # headings ending in ':' are used on purpose
+  "MD034", # bare URLs: Goldmark linkifies them
+  "MD033", # inline HTML (<center>, <img width=...>) is used on purpose
+  "MD045", # image alt text: wanted, but old posts lack it
+  "MD059", # "here"-style link text
+  "MD076", # blank lines between list items: both styles are fine
+]
+exclude = ["themes", "public", "resources", "layouts"]
+
+[per-file-ignores]
+# Images missing from the repo (copied from the syncall READMEs); also
+# listed in .lycheeignore. Fix them, then delete these lines.
+"content/projects/tw-gcal.md" = ["MD057"]
+"content/projects/tw-gtasks.md" = ["MD057"]

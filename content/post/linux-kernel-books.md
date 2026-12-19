@@ -38,7 +38,7 @@ kernel from source. Some of its subjects include:
 - A short explanation into the most important `kconfig` flags as well as
   heuristics for when to enable each of them.
 - Miscellaneous tools that help in building, maintaining and patching your
-    kernel.
+  kernel.
 
 What's interesting about this book is that, it will give a short introduction
 into each one of the technologies and hardware and the Linux kernel flags for
@@ -69,19 +69,19 @@ pages with line-by-line explanation of the code.
 
 What you will learn from it:
 
-* How to read assembly code
+- How to read assembly code
 
   Even if you are unfamiliar going through assembly code, the book does a pretty
   good job at explaining how each one of the instructions work as well as offer
   alternative implementations of what's you are currently reading in `C` code.
 
-* Understand concepts like *System Calls*, *Interrupts*, and *Virtual Memory*. On
+- Understand concepts like *System Calls*, *Interrupts*, and *Virtual Memory*. On
   top of that it shows you the actual code used in the kernel that implements
   these. The latter can be so helpful. It shifts the reader's goal from "Let's have
   a theoretical discussion about X" to "Let's get down to the nitty-gritty
   details of how X is being done in a real-life production system".
 
-* How Linux (well, at least its `2.3.12` version) actually works.
+- How Linux (well, at least its `2.3.12` version) actually works.
 
 The content can be broken up into two parts. The first half contains the raw
 contents of `C` and Assembly files from the kernel in a two-column format. The
@@ -99,21 +99,19 @@ Based on these files, the book analyses the following subjects:
 - Symmetric Multiprocessing
 - Tunable Kernel Parameters
 
-
 Here's an example view of the code presented in the book (file:
 `include/asm-i386/siginfo.h`).
 
 ![linux-code-view](/images/linux-code-view.png)
 
 The black arrow on the right side indicates the page to go for a more in-depth
-explanation.  Here are the contents of the explanation pages:
+explanation. Here are the contents of the explanation pages:
 
 ![linux-explanation-view](/images/linux-explanation-view.png)
 
 It includes some introductory content about Interrupts and Signals and then it
 goes line-by-line to explain what the purpose of the code is, what `struct`s it
 uses etc.
-
 
 ## Conclusions
 

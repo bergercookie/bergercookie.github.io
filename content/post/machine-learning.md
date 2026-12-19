@@ -65,10 +65,10 @@ For the DL part see [Deep Learning]
 `dt["a_col"].value_counts()` → get all the values encountered in the column
 `dt.corr()` → Compute standard correlation coefficient for potential _linear_ correlations
 
-{{< highlight python >}}
+```python
 from pandas.plotting import scatter_matrix
 scatter_matrix(dt, figsize=(12,8))
-{{< / highlight >}}
+```
 
 Apply a function to a dataframe: either `dt.apply` or `dt.where(... , inplace=True)`
 
@@ -78,11 +78,11 @@ Use the _viridis_ color palette: color-blind-friendly and prints better on greys
 
 ### SkLearn - fill missing values in a dataset:
 
-{{< highlight python >}}
+```python
 from sklearn.preprocessing import Imputer
 imputer = Imputer(strategy="median")
 imputer.fit(dt) # dt must have numerical values only
-{{< / highlight >}}
+```
 
 #### Strategies:
 
@@ -92,7 +92,7 @@ imputer.fit(dt) # dt must have numerical values only
 
 Pandas/SkLearn: Convert a string column/category to nums
 
-{{< highlight bash >}}
+```bash
 dt_encoded, dt_categories = dt.factorize()
 
 # OR Use One-Hot Encoding - each string in the string category becomes a
@@ -100,7 +100,7 @@ dt_encoded, dt_categories = dt.factorize()
 # separate attribute
 
 sklearn.preprocessing.OneHotEncoder
-{{< / highlight >}}
+```
 
 Get Numpy dense array from Scipy sparse matrix: `sparse_mat.toarray()`
 

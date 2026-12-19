@@ -38,10 +38,10 @@ and glyphs. Most of the time that's the correct behavior, otherwise it would
 pollute the output file with escape characters for the colors. However if
 you still want to keep colors and glyphs on, here's how you would do it
 
-{{< highlight bash >}}
+```bash
 ls --tree --icon always --color always | less -r
 
 # Or if piping to a file
 
 ls --tree --icon always --color always | tee -a output-file
-{{< / highlight >}}
+```

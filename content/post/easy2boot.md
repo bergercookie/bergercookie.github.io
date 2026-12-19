@@ -18,7 +18,7 @@ live, install Ubuntu / Windows 10 etc. images)
 Here are the contents of a E2B USB stick that I tend to carry with me and use on
 a regular basis.
 
-{{< highlight console >}}
+```console
 berger on draken in /me/berger/EASY2BOOT
 at [14:00:22] ➜ tree \_ISO/LINUX/
 \_ISO/LINUX/
@@ -31,7 +31,7 @@ at [14:00:22] ➜ tree \_ISO/LINUX/
 ├── TinyCore-current.isodefault
 ├── ubuntu-18.04.1.0-live-server-amd64.isodefault
 └── ubuntu-18.04.1-desktop-amd64.isodefault
-{{< / highlight >}}
+```
 
 ## Setting up - Adding a Linux ISO
 
@@ -43,9 +43,9 @@ at [14:00:22] ➜ tree \_ISO/LINUX/
 - Rename the .iso to .isodefault
 - Defrag the USB device:
 
-{{< highlight bash >}}
+```bash
 sudo perl /media/berger/EASY2BOOT/\_ISO/docs/linux_utils/defragfs /media/berger/EASY2BOOT/ -f
-{{< / highlight >}}
+```
 
 ## Articles/Tutorials
 
