@@ -38,3 +38,6 @@ tags
 
 # lychee link-checker cache
 .lycheecache
+
+# devbox environment
+.devbox/

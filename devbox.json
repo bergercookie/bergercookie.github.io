@@ -1,0 +1,34 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/main/.schema/devbox.schema.json",
+  "packages": [
+    "hugo@0.172",
+    "rumdl@0.4",
+    "lychee@0.24",
+    "actionlint@1.7",
+    "pre-commit@4",
+    "go@latest",
+    "git@latest"
+  ],
+  "shell": {
+    "init_hook": [
+      "echo 'Site toolchain ready. devbox run <script>: serve, new <name>, build, lint, fmt, links, check, setup'"
+    ],
+    "scripts": {
+      "setup": [
+        "git submodule update --init --recursive",
+        "pre-commit install"
+      ],
+      "serve": "hugo server --buildDrafts --buildFuture --navigateToChanged $@",
+      "new": "hugo new content \"post/$1.md\"",
+      "build": "hugo build --gc --minify $@",
+      "lint": "rumdl check content $@",
+      "fmt": "rumdl fmt content $@",
+      "links": [
+        "hugo build --gc --minify --quiet",
+        "lychee --offline --no-progress --include-fragments --root-dir \"$PWD/public\" --remap \"https://bergercookie.dev file://$PWD/public\" public",
+        "lychee --no-progress --config lychee.toml content config.toml"
+      ],
+      "check": "pre-commit run --all-files $@"
+    }
+  }
+}
