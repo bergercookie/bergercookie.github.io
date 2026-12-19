@@ -1,8 +1,8 @@
 {
   "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/main/.schema/devbox.schema.json",
   "packages": [
-    "hugo@0.172",
-    "rumdl@0.4",
+    "github:NixOS/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6#hugo",
+    "github:NixOS/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6#rumdl",
     "lychee@0.24",
     "actionlint@1.7",
     "pre-commit@4",
